@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生产工具平台</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=0.9.7cloud">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">⚡</div>
+        <div class="brand-text">
+          <div class="brand-name">生产工具平台</div>
+          <div class="brand-sub">电力行业工作平台</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#dashboard" class="nav-item active" data-page="dashboard"><span class="nav-ico">📊</span>仪表盘</a>
+        <a href="#standards" class="nav-item" data-page="standards"><span class="nav-ico">📚</span>标准库</a>
+        <a href="#audit" class="nav-item" data-page="audit"><span class="nav-ico">🔍</span>状态核查</a>
+        <a href="#tools" class="nav-item" data-page="tools"><span class="nav-ico">🛠️</span>生产工具</a>
+        <a href="#devices" class="nav-item" data-page="devices"><span class="nav-ico">📦</span>设备库</a>
+        <a href="#tasks" class="nav-item" data-page="tasks"><span class="nav-ico">⏰</span>任务调度</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="version">v0.9.3 · 模拟量扰动版</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="page-title">仪表盘</h1>
+        <div class="topbar-status">
+          <span class="dot"></span><span id="api-status">连接中…</span>
+          <button id="ocr-auth-btn" type="button" class="btn secondary" style="margin-left:12px;padding:6px 12px;font-size:12px;display:none;">云端授权</button>
+          <button id="logout-btn" type="button" class="btn secondary" style="margin-left:8px;padding:6px 12px;font-size:12px;">退出登录</button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/app.js?v=0.9.7cloud"></script>
+</body>
+</html>

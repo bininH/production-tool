@@ -1,0 +1,214 @@
+{
+  "source": "2 调节系统扰动试验作业指导书.doc",
+  "edition": "净版（修订最终值；原文件含新旧修订并存，本规则取最终有效值）",
+  "notes": "扰动量、稳态品质指标、衰减率 ψ、稳定时间均来自作业指导书各子系统「品质指标」条款；压力标准以 Pa 计，原件 mmH2O 按 1 mmH2O = 10 Pa 自动换算；规则可按需修改本文件，无需改代码。keywords 为具体系统短语（支持 .* 正则片段、大小写不敏感），exclude 为排除词：命中排除词的规则不参与匹配，避免「过热器出口温度」误命中「磨煤机出口温度」这类宽泛词抢占。",
+  "defaults": {
+    "heater_type": "卧式",
+    "blank_decay_ratio": 1.0,
+    "blank_decay_ratio_note": "原件未填衰减率时按 ψ=1（非周期衰减）计，视为符合"
+  },
+  "rules": [
+    {
+      "id": "drum_level",
+      "system": "汽包水位控制（给水控制系统）",
+      "keywords": ["汽包水位"],
+      "exclude": ["除氧器", "凝汽器", "加热器", "低加", "高加"],
+      "disturbance": {"value": 60, "unit": "mm", "tolerance": 0},
+      "steady_state": {"value": 25, "unit": "mm"},
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": 300,
+      "note": "亚临界及以下锅炉给水控制系统；试验步骤为阶跃减小/增加 60mm 左右"
+    },
+    {
+      "id": "midpoint_temp",
+      "system": "中间点温度控制（超超临界给水系统）",
+      "keywords": ["中间点温度"],
+      "exclude": [],
+      "disturbance": {"value": 5, "unit": "℃", "tolerance": 0},
+      "steady_state": null,
+      "decay_ratio": null,
+      "stable_time_max_s": null,
+      "note": "5.1.1.4.4 中间点温度定值阶跃减小/增加 5℃ 左右"
+    },
+    {
+      "id": "main_steam_temp",
+      "system": "过热蒸汽温度控制",
+      "keywords": ["过热汽温", "过热蒸汽温度", "主汽温", "屏式过热器", "过热器.*出口温度", "过热器.*出温度", "过热器.*温度控制"],
+      "exclude": ["再热", "磨煤机", "煤机"],
+      "disturbance": {"value": 5, "unit": "℃", "tolerance": 0},
+      "steady_state": {"value": 3, "unit": "℃"},
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": 900,
+      "note": "AGC 调节范围内；给定值改变 ±5℃；兼容屏式过热器 A/B 出口温度（含手写 OCR 误识）"
+    },
+    {
+      "id": "reheat_steam_temp",
+      "system": "再热蒸汽温度控制",
+      "keywords": ["再热汽温", "再热蒸汽温度", "再热器.*出口温度", "再热器.*温度"],
+      "exclude": ["过热", "磨煤机", "煤机"],
+      "disturbance": {"value": 5, "unit": "℃", "tolerance": 0},
+      "steady_state": {"value": 4, "unit": "℃"},
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": 1800,
+      "note": "AGC 调节范围内；给定值改变 ±5℃"
+    },
+    {
+      "id": "furnace_pressure",
+      "system": "炉膛压力控制",
+      "keywords": ["炉膛压力", "炉膛负压"],
+      "exclude": ["风箱", "差压"],
+      "disturbance": {"value": 200, "unit": "Pa", "tolerance": 0},
+      "steady_state": {"value": 100, "unit": "Pa"},
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 180,
+      "note": "AGC 调节范围内；定值扰动 ±200 Pa"
+    },
+    {
+      "id": "windbox_dp",
+      "system": "二次风箱和炉膛差压控制（风量氧量）",
+      "keywords": ["二次风箱", "风箱差压", "风箱与炉膛差压", "风箱和炉膛差压", "风箱.*差压"],
+      "exclude": ["磨煤机", "一次风", "增压风机"],
+      "disturbance": {"value": 100, "unit": "Pa", "tolerance": 0},
+      "steady_state": null,
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 60,
+      "note": "氧量稳态品质指标 ±1%"
+    },
+    {
+      "id": "total_air_flow",
+      "system": "二次风总风量控制（风量氧量）",
+      "keywords": ["二次风总风量", "送风总风量", "总风量"],
+      "exclude": ["磨煤机", "一次风", "入口空气流量"],
+      "disturbance": {"value": 100, "unit": "t/h", "tolerance": 0},
+      "steady_state": null,
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 60,
+      "note": "二次风总风量定值扰动 ±100 t/h"
+    },
+    {
+      "id": "primary_air_pressure",
+      "system": "一次风压力控制",
+      "keywords": ["一次风压", "一次风压力"],
+      "exclude": ["磨煤机", "二次风", "风箱"],
+      "disturbance": {"value": 500, "unit": "Pa", "tolerance": 0},
+      "steady_state": {"value": 100, "unit": "Pa"},
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 60,
+      "note": "一次风压给定值改变 500 Pa"
+    },
+    {
+      "id": "mill_primary_air_flow",
+      "system": "磨煤机入口一次风流量控制",
+      "keywords": ["磨煤机入口一次风", "磨煤机一次风", "磨煤机入口空气流量", "磨.*入口空气流量", "磨.*一次风量"],
+      "exclude": ["出口温度", "出口风温"],
+      "disturbance": {"value": 10, "unit": "%", "tolerance": 0},
+      "steady_state": {"value": 5, "unit": "%"},
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 20,
+      "note": "一次风量给定值改变 10%"
+    },
+    {
+      "id": "mill_outlet_temp",
+      "system": "磨煤机出口温度控制",
+      "keywords": ["磨煤机出口温度", "磨煤机.*出口温度", "磨煤机.*出口风温", "磨.*出口风温", "磨.*出口温度"],
+      "exclude": ["过热器", "再热器", "屏式", "过热汽温", "再热汽温"],
+      "disturbance": {"value": 3, "unit": "℃", "tolerance": 0},
+      "steady_state": {"value": 3, "unit": "℃"},
+      "decay_ratio": [0.9, 0.95],
+      "stable_time_max_s": 300,
+      "note": "磨煤机出口温度给定值改变 3℃；另：冷热风挡板开度改变 10% 时 3min 内消除扰动、最大偏差 ≤5℃"
+    },
+    {
+      "id": "deaerator_level",
+      "system": "除氧器水位控制",
+      "keywords": ["除氧器水位"],
+      "exclude": ["凝汽器", "汽包", "加热器"],
+      "disturbance": {"value": 60, "unit": "mm", "tolerance": 0},
+      "steady_state": {"value": 20, "unit": "mm"},
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": 600,
+      "note": "水位给定值改变 60 mm"
+    },
+    {
+      "id": "deaerator_pressure",
+      "system": "除氧器压力控制",
+      "keywords": ["除氧器压力"],
+      "exclude": ["增压风机", "一次风", "炉膛"],
+      "disturbance": {"value": 50, "unit": "kPa", "tolerance": 0},
+      "steady_state": {"value": 20, "unit": "kPa"},
+      "decay_ratio": [0.75, 1.0],
+      "stable_time_max_s": 60,
+      "note": "除氧器压力给定值改变 50 kPa，1 min 内稳定"
+    },
+    {
+      "id": "heater_level",
+      "system": "加热器水位控制（高加/低加）",
+      "keywords": ["低加水位", "高加水位", "加热器水位", "低加水化", "仇加水位", "高加.*水位", "低加.*水位", "危疏"],
+      "exclude": ["过热器", "再热器", "除氧器", "凝汽器"],
+      "default_variant": "卧式",
+      "variants": [
+        {"name": "立式", "disturbance": {"value": 50, "unit": "mm", "tolerance": 0}, "steady_state": {"value": 20, "unit": "mm"}},
+        {"name": "卧式", "disturbance": {"value": 30, "unit": "mm", "tolerance": 0}, "steady_state": {"value": 10, "unit": "mm"}}
+      ],
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": null,
+      "note": "立式加热器扰动 50mm / 稳态 ±20mm；卧式加热器扰动 30mm / 稳态 ±10mm；未规定稳定时间"
+    },
+    {
+      "id": "condenser_level",
+      "system": "凝汽器水位控制",
+      "keywords": ["凝汽器水位"],
+      "exclude": ["除氧器", "汽包", "加热器"],
+      "disturbance": {"value": 50, "unit": "mm", "tolerance": 0},
+      "steady_state": {"value": 20, "unit": "mm"},
+      "decay_ratio": [0.75, 0.9],
+      "stable_time_max_s": 480,
+      "note": "凝汽器水位给定值改变 50 mm，上升方向稳定时间 <8 min"
+    },
+    {
+      "id": "desulfur_ph",
+      "system": "脱硫浆液塔 pH 值控制",
+      "keywords": ["pH", "浆液塔", "吸收塔pH"],
+      "exclude": [],
+      "disturbance": {"value": 0.5, "unit": "", "tolerance": 0},
+      "steady_state": {"value": 0.3, "unit": ""},
+      "decay_ratio": [0.75, 0.95],
+      "stable_time_max_s": 1800,
+      "note": "浆液塔 pH 定值改变 0.5；关键词大小写不敏感"
+    },
+    {
+      "id": "booster_fan_pressure",
+      "system": "脱硫增压风机动叶入口压力控制",
+      "keywords": ["增压风机", "增压风机动叶", "脱硫增压风机"],
+      "exclude": ["磨煤机", "一次风", "炉膛"],
+      "disturbance": {"value": 100, "unit": "Pa", "tolerance": 0},
+      "steady_state": {"value": 120, "unit": "Pa"},
+      "decay_ratio": null,
+      "stable_time_max_s": 45,
+      "max_dynamic_deviation": {"value": 400, "unit": "Pa"},
+      "note": "过渡过程时间 <45 s，最大动态偏差 ±400 Pa"
+    },
+    {
+      "id": "denox",
+      "system": "脱硝系统出口 NOx 值控制",
+      "keywords": ["NOx", "脱硝"],
+      "exclude": [],
+      "disturbance": {"value": 20, "unit": "mg/m³", "tolerance": 0},
+      "steady_state": {"value": 10, "unit": "mg/m³"},
+      "decay_ratio": [0.75, 0.95],
+      "stable_time_max_s": 900,
+      "note": "脱硝系统出口 NOx 值定值改变 20 mg/m³"
+    },
+    {
+      "id": "other_aux",
+      "system": "其他辅助设备模拟量控制系统",
+      "keywords": [],
+      "exclude": [],
+      "disturbance": null,
+      "steady_state": null,
+      "decay_ratio": [0.75, 0.95],
+      "stable_time_max_s": null,
+      "note": "给定值附近不振荡；定值扰动衰减率 Ψ=0.75～0.95；各专用单回路按对应条款执行"
+    }
+  ]
+}

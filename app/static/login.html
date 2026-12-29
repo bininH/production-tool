@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 生产工具平台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: #1f2937;
+      background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #e8f0fe 100%);
+    }
+    .card {
+      width: 400px; max-width: calc(100vw - 32px);
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(30, 58, 138, .12); padding: 34px 32px 30px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 24px;
+    }
+    h1 { font-size: 21px; margin: 0; }
+    .sub { color: #64748b; font-size: 13px; margin: 0 0 26px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; color: #334155; }
+    input {
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    button {
+      width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 9px;
+      background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: background .15s;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .err {
+      display: none; margin-top: 14px; padding: 9px 12px; border-radius: 8px;
+      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-size: 13px;
+    }
+    .err.show { display: block; }
+    .foot { margin-top: 22px; text-align: center; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <h1>生产工具平台</h1>
+    </div>
+    <p class="sub">电力行业工作平台 · 请先登录以访问内部数据与工具</p>
+    <form id="login-form" autocomplete="on">
+      <label for="username">账号</label>
+      <input id="username" name="username" type="text" autocomplete="username" placeholder="请输入账号" required autofocus>
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+      <button id="submit" type="submit">登 录</button>
+      <div class="err" id="err"></div>
+    </form>
+    <div class="foot">班组共用入口 · 请妥善保管账号密码</div>
+  </div>
+  <script>
+    const form = document.getElementById('login-form');
+    const err = document.getElementById('err');
+    const btn = document.getElementById('submit');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      err.classList.remove('show');
+      btn.disabled = true; btn.textContent = '登录中…';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        if (!res.ok) {
+          let msg = '登录失败';
+          try { const d = await res.json(); if (d.detail) msg = d.detail; } catch (_) {}
+          throw new Error(msg);
+        }
+        location.href = '/';
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.add('show');
+        btn.disabled = false; btn.textContent = '登 录';
+      }
+    });
+  </script>
+</body>
+</html>
